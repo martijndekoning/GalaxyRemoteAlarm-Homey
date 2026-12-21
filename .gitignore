@@ -1,0 +1,18 @@
+# Homey build output
+.homeybuild/
+
+# Homey local app settings / secrets
+env.json
+
+# Dependencies
+node_modules/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

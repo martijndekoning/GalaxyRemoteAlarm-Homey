@@ -1,0 +1,32 @@
+{
+  "pair": {
+    "title": "Verbind je Galaxy-centrale",
+    "subtitle": "Gebruik dezelfde gegevens als in de GX Remote Control-app.",
+    "host": "IP-adres van de Ethernet-module",
+    "port": "Remote-poort",
+    "pin": "Gebruikerscode",
+    "user_index": "Gebruikersnummer",
+    "user_index_hint": "Positie van de gebruiker in de centrale, meestal 1.",
+    "save": "Verbinden",
+    "missing": "Vul het IP-adres en de code in.",
+    "failed": "Kon geen verbinding maken met de centrale:"
+  },
+  "errors": {
+    "command_failed": "De alarmcentrale heeft de opdracht niet uitgevoerd: __message__",
+    "settings_test_failed": "Kon met deze instellingen geen verbinding maken met de centrale: __message__"
+  },
+  "settings": {
+    "title": "Galaxy-centrale",
+    "subtitle": "Test of Homey de alarmcentrale kan bereiken.",
+    "button": "Verbinding testen",
+    "testing": "Bezig met testen...",
+    "no_device": "Geen apparaat gekoppeld.",
+    "reachable": "bereikbaar",
+    "unreachable": "niet bereikbaar",
+    "log_title": "Logboek",
+    "log_enable": "Gebeurtenissen vastleggen",
+    "refresh": "Ververs",
+    "clear": "Wissen",
+    "log_empty": "Nog geen gebeurtenissen."
+  }
+}

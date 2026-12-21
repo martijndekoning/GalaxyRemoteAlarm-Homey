@@ -1,0 +1,68 @@
+<style>
+  .row { margin-bottom: 12px; }
+  .hint { font-size: 12px; opacity: .7; }
+  #error { color: #c00; margin-top: 8px; }
+</style>
+
+<header class="homey-header">
+  <h1 class="homey-title" data-i18n="pair.title"></h1>
+  <p class="homey-subtitle" data-i18n="pair.subtitle"></p>
+</header>
+
+<form class="homey-form" onsubmit="return false">
+  <div class="homey-form-group row">
+    <label class="homey-form-label" for="host" data-i18n="pair.host"></label>
+    <input class="homey-form-input" id="host" type="text" placeholder="192.168.1.50" />
+  </div>
+  <div class="homey-form-group row">
+    <label class="homey-form-label" for="port" data-i18n="pair.port"></label>
+    <input class="homey-form-input" id="port" type="number" value="10001" />
+  </div>
+  <div class="homey-form-group row">
+    <label class="homey-form-label" for="pin" data-i18n="pair.pin"></label>
+    <input class="homey-form-input" id="pin" type="password" inputmode="numeric" autocomplete="off" />
+  </div>
+  <div class="homey-form-group row">
+    <label class="homey-form-label" for="userIndex" data-i18n="pair.user_index"></label>
+    <input class="homey-form-input" id="userIndex" type="number" value="1" />
+    <p class="hint" data-i18n="pair.user_index_hint"></p>
+  </div>
+  <button class="homey-button-primary-full" id="save" data-i18n="pair.save"></button>
+  <p id="error"></p>
+</form>
+
+<script>
+  document.getElementById('save').addEventListener('click', async () => {
+    const data = {
+      host: document.getElementById('host').value.trim(),
+      port: Number(document.getElementById('port').value) || 10001,
+      pin: document.getElementById('pin').value.trim(),
+      userIndex: Number(document.getElementById('userIndex').value) || 1,
+    };
+    const errorEl = document.getElementById('error');
+    errorEl.textContent = '';
+    if (!data.host || !data.pin) {
+      errorEl.textContent = Homey.__('pair.missing');
+      return;
+    }
+    Homey.showLoadingOverlay();
+    try {
+      await Homey.emit('test', data);
+      await Homey.createDevice({
+        name: 'Galaxy',
+        data: { id: `galaxy-${data.host}` },
+        settings: {
+          host: data.host,
+          port: data.port,
+          pin: data.pin,
+          user_index: data.userIndex,
+          sia_account: '',
+        },
+      });
+      Homey.done();
+    } catch (err) {
+      Homey.hideLoadingOverlay();
+      errorEl.textContent = Homey.__('pair.failed') + ' ' + (err.message || err);
+    }
+  });
+</script>

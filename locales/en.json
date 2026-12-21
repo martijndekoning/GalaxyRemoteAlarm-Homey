@@ -1,0 +1,32 @@
+{
+  "pair": {
+    "title": "Connect your Galaxy panel",
+    "subtitle": "Use the same details as in the GX Remote Control app.",
+    "host": "IP address of the Ethernet module",
+    "port": "Remote port",
+    "pin": "User PIN",
+    "user_index": "User number",
+    "user_index_hint": "Position of this user in the panel, usually 1.",
+    "save": "Connect",
+    "missing": "Fill in the IP address and PIN.",
+    "failed": "Could not connect to the panel:"
+  },
+  "errors": {
+    "command_failed": "The alarm panel did not accept the command: __message__",
+    "settings_test_failed": "Could not connect to the panel with these settings: __message__"
+  },
+  "settings": {
+    "title": "Galaxy panel",
+    "subtitle": "Test whether Homey can reach the alarm panel.",
+    "button": "Test connection",
+    "testing": "Testing...",
+    "no_device": "No device paired.",
+    "reachable": "reachable",
+    "unreachable": "not reachable",
+    "log_title": "Log",
+    "log_enable": "Record events",
+    "refresh": "Refresh",
+    "clear": "Clear",
+    "log_empty": "No events yet."
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "_comment": "Unofficial community app; not affiliated with or endorsed by Honeywell / Resideo.",
+  "id": "nl.galaxyalarm.gxremote",
+  "version": "1.0.0",
+  "compatibility": ">=12.0.0",
+  "sdk": 3,
+  "platforms": ["local"],
+  "name": { "en": "Galaxy Alarm (GX Remote)", "nl": "Galaxy Alarm (GX Remote)" },
+  "description": {
+    "en": "Arm, disarm and monitor a Galaxy Flex alarm panel through its Ethernet module",
+    "nl": "In- en uitschakelen en status van een Galaxy Flex-alarmcentrale via de Ethernet-module"
+  },
+  "category": ["security"],
+  "permissions": [],
+  "brandColor": "#1F4E79",
+  "author": { "name": "Martijn de Koning" },
+  "source": "https://github.com/martijndekoning/GalaxyRemoteAlarm-Homey",
+  "homepage": "https://github.com/martijndekoning/GalaxyRemoteAlarm-Homey",
+  "support": "https://github.com/martijndekoning/GalaxyRemoteAlarm-Homey/issues",
+  "api": {
+    "testConnection": { "method": "GET", "path": "/test" },
+    "getLog": { "method": "GET", "path": "/log" },
+    "clearLog": { "method": "POST", "path": "/log/clear" }
+  },
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "capabilities": {
+    "galaxy_last_event": {
+      "type": "string",
+      "title": { "en": "Last event", "nl": "Laatste gebeurtenis" },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/icon.svg"
+    }
+  },
+  "drivers": [
+    {
+      "id": "galaxy",
+      "name": { "en": "Galaxy alarm panel", "nl": "Galaxy alarmcentrale" },
+      "class": "homealarm",
+      "capabilities": ["homealarm_state", "alarm_generic", "galaxy_last_event"],
+      "capabilitiesOptions": {
+        "alarm_generic": { "title": { "en": "Alarm", "nl": "Alarm" } }
+      },
+      "platforms": ["local"],
+      "connectivity": ["lan"],
+      "images": {
+        "small": "/drivers/galaxy/assets/images/small.png",
+        "large": "/drivers/galaxy/assets/images/large.png",
+        "xlarge": "/drivers/galaxy/assets/images/xlarge.png"
+      },
+      "pair": [ { "id": "configure" } ],
+      "settings": [
+        {
+          "type": "group",
+          "label": { "en": "Panel connection", "nl": "Verbinding met de centrale" },
+          "children": [
+            { "id": "host", "type": "text", "value": "", "label": { "en": "IP address of the Ethernet module", "nl": "IP-adres van de Ethernet-module" } },
+            { "id": "port", "type": "number", "value": 10001, "min": 1, "max": 65535, "label": { "en": "Remote port", "nl": "Remote-poort" } },
+            { "id": "pin", "type": "password", "value": "", "label": { "en": "User PIN", "nl": "Gebruikerscode" } },
+            {
+              "id": "user_index", "type": "number", "value": 1, "min": 1, "max": 999,
+              "label": { "en": "User number", "nl": "Gebruikersnummer" },
+              "hint": { "en": "Position of this user in the panel (usually 1).", "nl": "Positie van de gebruiker in de centrale (meestal 1)." }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": { "en": "Status reporting (SIA)", "nl": "Statusmeldingen (SIA)" },
+          "children": [
+            {
+              "id": "sia_account", "type": "text", "value": "",
+              "label": { "en": "SIA account number (optional)", "nl": "SIA-accountnummer (optioneel)" },
+              "hint": {
+                "en": "The panel reports to this Homey on TCP port 10002. Leave empty to accept every account.",
+                "nl": "De centrale meldt naar deze Homey op TCP-poort 10002. Laat leeg om elk account te accepteren."
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": { "en": "Timeline log", "nl": "Tijdlijn-log" },
+          "children": [
+            { "id": "timeline_enabled", "type": "checkbox", "value": true, "label": { "en": "Log events to the Homey timeline", "nl": "Gebeurtenissen in de Homey-tijdlijn zetten" } },
+            { "id": "timeline_all", "type": "checkbox", "value": false, "label": { "en": "Include zones and all other events", "nl": "Ook zones en overige gebeurtenissen meenemen" }, "hint": { "en": "Off: only arm/disarm and alarms.", "nl": "Uit: alleen in-/uitschakelen en alarmen." } }
+          ]
+        }
+      ]
+    }
+  ],
+  "flow": {
+    "triggers": [
+      {
+        "id": "event_received",
+        "title": { "en": "A panel event was received", "nl": "Er is een melding van de centrale ontvangen" },
+        "args": [ { "type": "device", "name": "device", "filter": "driver_id=galaxy" } ],
+        "tokens": [
+          { "name": "code", "type": "string", "title": { "en": "SIA code", "nl": "SIA-code" }, "example": "BA" },
+          { "name": "description", "type": "string", "title": { "en": "Description", "nl": "Omschrijving" }, "example": "Intruder alarm" },
+          { "name": "text", "type": "string", "title": { "en": "Panel text", "nl": "Tekst centrale" }, "example": "Voordeur" },
+          { "name": "zone", "type": "string", "title": { "en": "Zone", "nl": "Zone" }, "example": "1001" },
+          { "name": "user", "type": "string", "title": { "en": "User", "nl": "Gebruiker" }, "example": "001" }
+        ]
+      },
+      {
+        "id": "zone_changed",
+        "title": { "en": "A zone opened or closed", "nl": "Een zone ging open of dicht" },
+        "args": [ { "type": "device", "name": "device", "filter": "driver_id=galaxy" } ],
+        "tokens": [
+          { "name": "zone", "type": "string", "title": { "en": "Zone", "nl": "Zone" }, "example": "1001" },
+          { "name": "open", "type": "boolean", "title": { "en": "Open", "nl": "Open" }, "example": true },
+          { "name": "text", "type": "string", "title": { "en": "Zone name", "nl": "Zonenaam" }, "example": "Voordeur" }
+        ]
+      }
+    ],
+    "conditions": [
+      {
+        "id": "panel_reachable",
+        "title": { "en": "The panel is !{{reachable|unreachable}}", "nl": "De centrale is !{{bereikbaar|niet bereikbaar}}" },
+        "args": [ { "type": "device", "name": "device", "filter": "driver_id=galaxy" } ]
+      }
+    ],
+    "actions": [
+      {
+        "id": "arm_night",
+        "title": { "en": "Night set", "nl": "Nachtstand inschakelen" },
+        "args": [ { "type": "device", "name": "device", "filter": "driver_id=galaxy" } ]
+      }
+    ]
+  }
+}
