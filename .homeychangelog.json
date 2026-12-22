@@ -1,4 +1,8 @@
 {
+  "1.0.1": {
+    "en": "Clearer device icon: a solid shield with a keyhole, so the tile shows a proper icon.",
+    "nl": "Duidelijker apparaat-icoon: een gevuld schild met sleutelgat, zodat de tegel een net icoon toont."
+  },
   "1.0.0": {
     "en": "First release: arm, disarm and night-set, live status via SIA (armed / part-armed / disarmed, alarm, zone and event reporting), timeline log, flow cards, a connection test and an in-app event log.",
     "nl": "Eerste versie: in-, uit- en nachtschakelen, live status via SIA (in-/deels-/uitgeschakeld, alarm, zone- en gebeurtenismeldingen), tijdlijn-log, flow-kaarten, een verbindingstest en een in-app logboek."
