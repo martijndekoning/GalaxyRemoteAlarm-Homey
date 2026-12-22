@@ -8,8 +8,8 @@ const SIA_PORT = 10002;
 module.exports = class GalaxyApp extends Homey.App {
 
   async onInit() {
-    this.logEntries = [];
     this.logMax = 50;
+    this.logEntries = this.homey.settings.get('log_entries') || [];
 
     this.eventTrigger = this.homey.flow.getDeviceTriggerCard('event_received');
     this.zoneTrigger = this.homey.flow.getDeviceTriggerCard('zone_changed');
@@ -42,6 +42,7 @@ module.exports = class GalaxyApp extends Homey.App {
     if (this.homey.settings.get('log_enabled') === false) return;
     this.logEntries.unshift({ ts: Date.now(), kind, text });
     if (this.logEntries.length > this.logMax) this.logEntries.length = this.logMax;
+    this.homey.settings.set('log_entries', this.logEntries);
   }
 
   getLog() {
@@ -50,6 +51,7 @@ module.exports = class GalaxyApp extends Homey.App {
 
   clearLog() {
     this.logEntries = [];
+    this.homey.settings.set('log_entries', this.logEntries);
     return this.getLog();
   }
 

@@ -1,7 +1,7 @@
 {
   "_comment": "Unofficial community app; not affiliated with or endorsed by Honeywell / Resideo.",
   "id": "nl.galaxyalarm.gxremote",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "compatibility": ">=12.0.0",
   "sdk": 3,
   "platforms": ["local"],

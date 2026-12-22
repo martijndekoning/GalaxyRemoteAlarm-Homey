@@ -1,4 +1,8 @@
 {
+  "1.0.2": {
+    "en": "The in-app event log now survives an app restart or update (it is stored instead of kept only in memory).",
+    "nl": "Het in-app logboek blijft nu behouden na een herstart of update van de app (het wordt opgeslagen in plaats van alleen in het geheugen bewaard)."
+  },
   "1.0.1": {
     "en": "Clearer device icon: a solid shield with a keyhole, so the tile shows a proper icon.",
     "nl": "Duidelijker apparaat-icoon: een gevuld schild met sleutelgat, zodat de tegel een net icoon toont."
